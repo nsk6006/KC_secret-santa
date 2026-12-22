@@ -191,15 +191,15 @@
       } catch (_) {}
     }
 
-   function decodeToken(token) {
+    function decodeToken(token) {
       try {
         let clean = decodeURIComponent(token).trim().replace(/ /g, "+");
         while (clean.length % 4) clean += "=";
         const raw = atob(clean);
         const parts = raw.split("|");
-        if (parts.length !== 2 || parts[0].toUpperCase() !== "KFC") return null;
-        const target = parts[1].trim().toLowerCase();
-        const match = Object.keys(DRAW).find(k => k.toLowerCase() === target);
+        if (parts[0].toUpperCase() !== "KFC") return null;
+        const candidateName = (parts.length === 3 ? parts[2] : parts[1] || "").trim().toLowerCase();
+        const match = Object.keys(DRAW).find(k => k.toLowerCase() === candidateName);
         return match || null;
       } catch (_) {
         return null;
