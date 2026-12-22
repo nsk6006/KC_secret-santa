@@ -26,90 +26,154 @@
       position: relative;
     }
     .lights {
-      position: fixed; top: 0; left: 0; right: 0;
-      display: flex; justify-content: space-around; padding: 6px 10px 0;
-      pointer-events: none; z-index: 20;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 10px 0;
+      pointer-events: none;
+      z-index: 20;
     }
     .bulb {
-      width: 12px; height: 18px; border-radius: 50% 50% 60% 60%;
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 60% 60%;
       animation: twinkle 1.6s infinite alternate ease-in-out;
     }
     .bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 14px #ff4d6d; }
-    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 14px #ffd166; animation-delay: .35s; }
-    .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 14px #06d6a0; animation-delay: .7s; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 14px #ffd166; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 14px #06d6a0; animation-delay: 0.7s; }
     .bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 0 14px #4cc9f0; animation-delay: 1.05s; }
     @keyframes twinkle {
-      from { opacity: .5; transform: scale(.9); }
+      from { opacity: 0.5; transform: scale(0.9); }
       to { opacity: 1; transform: scale(1.12); }
     }
-    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
     .flake {
-      position: absolute; top: -12px; background: rgba(255,255,255,.88);
-      border-radius: 50%; animation: fall linear infinite;
+      position: absolute;
+      top: -12px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 50%;
+      animation: fall linear infinite;
     }
     @keyframes fall {
       to { transform: translateY(108vh) translateX(28px); }
     }
     .card {
-      position: relative; z-index: 10; width: 100%; max-width: 430px;
-      background: rgba(14, 28, 20, 0.88); backdrop-filter: blur(14px);
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(14, 28, 20, 0.88);
+      backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 217, 125, 0.48); border-radius: 26px;
-      padding: 30px 22px; text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 36px rgba(255,217,125,.16);
+      border: 1.5px solid rgba(255, 217, 125, 0.48);
+      border-radius: 26px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 217, 125, 0.16);
     }
     .pill {
-      display: inline-block; padding: 5px 13px; border-radius: 999px;
-      background: rgba(193,18,31,.32); border: 1px solid rgba(255,217,125,.55);
-      color: var(--gold); font-size: .78rem; font-weight: 700; margin-bottom: 12px;
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(193, 18, 31, 0.32);
+      border: 1px solid rgba(255, 217, 125, 0.55);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
     h1 {
-      font-size: 1.75rem; color: var(--gold);
-      text-shadow: 0 0 20px var(--gold-glow); margin-bottom: 6px;
+      font-size: 1.75rem;
+      color: var(--gold);
+      text-shadow: 0 0 20px var(--gold-glow);
+      margin-bottom: 6px;
     }
-    .sub { font-size: .92rem; opacity: .9; margin-bottom: 20px; }
+    .sub {
+      font-size: 0.92rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
     .gift {
-      width: 140px; height: 140px; margin: 12px auto 18px; border-radius: 24px;
+      width: 140px;
+      height: 140px;
+      margin: 12px auto 18px;
+      border-radius: 24px;
       background: linear-gradient(145deg, #e63946, #8d0801);
-      border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
-      font-size: 4.2rem; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 0 32px rgba(255,217,125,.38);
-      transition: transform .2s ease;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.2rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 0 32px rgba(255, 217, 125, 0.38);
+      transition: transform 0.2s ease;
     }
-    .gift.shake { animation: shake .45s ease-in-out infinite; }
+    .gift.shake {
+      animation: shake 0.45s ease-in-out infinite;
+    }
     @keyframes shake {
       0%, 100% { transform: rotate(0deg) scale(1.05); }
       25% { transform: rotate(-9deg) scale(1.1); }
       75% { transform: rotate(9deg) scale(1.1); }
     }
     .btn {
-      width: 100%; border: none; border-radius: 15px; padding: 14px 18px;
-      font-size: 1rem; font-weight: 800; color: #fff; cursor: pointer;
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
       background: linear-gradient(135deg, #d62828, #9b111e);
-      box-shadow: 0 10px 26px rgba(214,40,40,.48);
-      transition: transform .15s ease, opacity .2s ease;
+      box-shadow: 0 10px 26px rgba(214, 40, 40, 0.48);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .btn:active { transform: scale(.98); }
-    .btn:disabled { opacity: .75; cursor: default; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.75; cursor: default; }
     .reveal {
-      display: none; margin-top: 14px; padding: 22px 16px; border-radius: 20px;
-      background: linear-gradient(150deg, rgba(255,217,125,.18), rgba(193,18,31,.22));
+      display: none;
+      margin-top: 14px;
+      padding: 22px 16px;
+      border-radius: 20px;
+      background: linear-gradient(150deg, rgba(255, 217, 125, 0.18), rgba(193, 18, 31, 0.22));
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 34px rgba(255,217,125,.32);
-      animation: pop .45s cubic-bezier(.22,1,.36,1);
+      box-shadow: 0 0 34px rgba(255, 217, 125, 0.32);
+      animation: pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes pop {
-      from { opacity: 0; transform: scale(.8) translateY(14px); }
+      from { opacity: 0; transform: scale(0.8) translateY(14px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .target {
-      font-size: 2.05rem; font-weight: 900; color: var(--gold);
-      text-shadow: 0 0 24px var(--gold-glow); margin: 10px 0;
+      font-size: 2.05rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 24px var(--gold-glow);
+      margin: 10px 0;
     }
     .sound-btn {
-      position: fixed; bottom: 14px; right: 14px; z-index: 30;
-      background: rgba(14,28,20,.88); border: 1px solid rgba(255,217,125,.5);
-      color: var(--gold); border-radius: 999px; padding: 8px 13px; font-size: .82rem; cursor: pointer;
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 30;
+      background: rgba(14, 28, 20, 0.88);
+      border: 1px solid rgba(255, 217, 125, 0.5);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -127,27 +191,27 @@
   <script>
     const TOKENS = {
       "kfc-jhnv-01": "Jahnav",
-      "kfc-ntr-02":  "Nitara",
-      "kfc-jj-03":   "Jiji",
-      "kfc-rnj-04":  "Rinju",
+      "kfc-ntr-02": "Nitara",
+      "kfc-jj-03": "Jiji",
+      "kfc-rnj-04": "Rinju",
       "kfc-dhrm-05": "Dharmik",
-      "kfc-ach-06":  "Achu",
-      "kfc-anm-07":  "Anamika",
-      "kfc-jlj-08":  "Jalaja",
-      "kfc-ysh-09":  "Yeshwik",
-      "kfc-mr-10":   "Meera",
-      "kfc-nnd-11":  "Nandu",
-      "kfc-skm-12":  "Skumar",
-      "kfc-rn-13":   "Reena",
+      "kfc-ach-06": "Achu",
+      "kfc-anm-07": "Anamika",
+      "kfc-jlj-08": "Jalaja",
+      "kfc-ysh-09": "Yeshwik",
+      "kfc-mr-10": "Meera",
+      "kfc-nnd-11": "Nandu",
+      "kfc-skm-12": "Skumar",
+      "kfc-rn-13": "Reena",
       "kfc-jhnk-14": "Jahnvick",
-      "kfc-prd-15":  "Pradeepan",
-      "kfc-sjn-16":  "Sajina",
-      "kfc-dht-17":  "Dheethya",
-      "kfc-shj-18":  "Shijina",
-      "kfc-nth-19":  "Naithika",
-      "kfc-shb-20":  "Shibina",
-      "kfc-snj-21":  "Sanoj",
-      "kfc-hrs-22":  "Harsha"
+      "kfc-prd-15": "Pradeepan",
+      "kfc-sjn-16": "Sajina",
+      "kfc-dht-17": "Dheethya",
+      "kfc-shj-18": "Shijina",
+      "kfc-nth-19": "Naithika",
+      "kfc-shb-20": "Shibina",
+      "kfc-snj-21": "Sanoj",
+      "kfc-hrs-22": "Harsha"
     };
 
     const DRAW = {
@@ -175,6 +239,132 @@
       "Harsha": "Dharmik"
     };
 
-    // Safe localStorage helpers (prevents crashes in restricted webviews)
     function safeGet(key) {
-      try { return localStorage.getItem(key); } catch (_) { return
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    const lights = document.getElementById("lights");
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement("div");
+      b.className = "bulb";
+      lights.appendChild(b);
+    }
+
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 30; i++) {
+      const f = document.createElement("div");
+      f.className = "flake";
+      const sz = (Math.random() * 4 + 2).toFixed(1);
+      f.style.width = sz + "px";
+      f.style.height = sz + "px";
+      f.style.left = (Math.random() * 100) + "%";
+      f.style.animationDuration = (Math.random() * 5 + 5).toFixed(1) + "s";
+      f.style.animationDelay = (Math.random() * 5).toFixed(1) + "s";
+      snow.appendChild(f);
+    }
+
+    let soundOn = true;
+    let audioCtx = null;
+    const soundBtn = document.getElementById("soundBtn");
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    });
+
+    function unlockAudio() {
+      if (!soundOn) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playFanfare() {
+      if (!soundOn || !audioCtx) return;
+      try {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach(function (freq, i) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          const t = audioCtx.currentTime + i * 0.12;
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.2, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const rawCode = (params.get("t") || "").trim().toLowerCase();
+    const giver = TOKENS[rawCode] || null;
+    const app = document.getElementById("app");
+    const sub = document.getElementById("sub");
+
+    if (!giver || !DRAW[giver]) {
+      sub.textContent = "Invalid or missing invite link.";
+      app.innerHTML = '<p style="opacity:.85;line-height:1.5;">Please open the personal Secret Santa link sent to you on WhatsApp.</p>';
+    } else {
+      const storageKey = "kfc_revealed_" + giver;
+      const receiver = DRAW[giver];
+      let isRevealing = false;
+
+      sub.textContent = "Hi " + giver + ", tap to unwrap your Secret Santa";
+      app.innerHTML =
+        '<div class="gift" id="gift">🎁</div>' +
+        '<button class="btn" id="openBtn">Unwrap Gift</button>' +
+        '<div class="reveal" id="reveal">' +
+          '<div style="font-size:.92rem;opacity:.9;">You are gifting:</div>' +
+          '<div class="target">' + receiver + '</div>' +
+          '<div style="font-size:.85rem;opacity:.85;">Keep it secret • ₹100 • 26th Dec 2026</div>' +
+        '</div>';
+
+      const gift = document.getElementById("gift");
+      const btn = document.getElementById("openBtn");
+      const reveal = document.getElementById("reveal");
+
+      function runReveal(instant) {
+        if (isRevealing) return;
+        isRevealing = true;
+        btn.disabled = true;
+
+        if (instant) {
+          gift.style.display = "none";
+          btn.style.display = "none";
+          reveal.style.display = "block";
+          return;
+        }
+
+        unlockAudio();
+        gift.classList.add("shake");
+        btn.textContent = "Shaking the sleigh...";
+        setTimeout(function () {
+          safeSet(storageKey, "1");
+          playFanfare();
+          gift.style.display = "none";
+          btn.style.display = "none";
+          reveal.style.display = "block";
+        }, 1200);
+      }
+
+      if (safeGet(storageKey) === "1") {
+        runReveal(true);
+      } else {
+        gift.addEventListener("click", function () { runReveal(false); });
+        btn.addEventListener("click", function () { runReveal(false); });
+      }
+    }
+  </script>
+</body>
+</html>
