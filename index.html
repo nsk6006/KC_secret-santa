@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KC Family christmas — Secret Santa</title>
+  <style>
+    :root {
+      --bg1: #0b2418;
+      --bg2: #1c090e;
+      --gold: #ffd97d;
+      --gold-glow: rgba(255, 217, 125, 0.65);
+      --cream: #fff8eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--cream);
+      background: radial-gradient(circle at top, #1b4d34 0%, var(--bg1) 45%, var(--bg2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .lights {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-around; padding: 6px 10px 0;
+      pointer-events: none; z-index: 20;
+    }
+    .bulb {
+      width: 12px; height: 18px; border-radius: 50% 50% 60% 60%;
+      animation: twinkle 1.6s infinite alternate ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 14px #ff4d6d; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 14px #ffd166; animation-delay: .35s; }
+    .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 14px #06d6a0; animation-delay: .7s; }
+    .bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 0 14px #4cc9f0; animation-delay: 1.05s; }
+    @keyframes twinkle {
+      from { opacity: .5; transform: scale(.9); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .flake {
+      position: absolute; top: -12px; background: rgba(255,255,255,.88);
+      border-radius: 50%; animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(108vh) translateX(28px); }
+    }
+    .card {
+      position: relative; z-index: 10; width: 100%; max-width: 430px;
+      background: rgba(14, 28, 20, 0.88); backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 217, 125, 0.48); border-radius: 26px;
+      padding: 30px 22px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 36px rgba(255,217,125,.16);
+    }
+    .pill {
+      display: inline-block; padding: 5px 13px; border-radius: 999px;
+      background: rgba(193,18,31,.32); border: 1px solid rgba(255,217,125,.55);
+      color: var(--gold); font-size: .78rem; font-weight: 700; margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.75rem; color: var(--gold);
+      text-shadow: 0 0 20px var(--gold-glow); margin-bottom: 6px;
+    }
+    .sub { font-size: .92rem; opacity: .9; margin-bottom: 20px; }
+    .gift {
+      width: 140px; height: 140px; margin: 12px auto 18px; border-radius: 24px;
+      background: linear-gradient(145deg, #e63946, #8d0801);
+      border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+      font-size: 4.2rem; cursor: pointer;
+      box-shadow: 0 0 32px rgba(255,217,125,.38);
+      transition: transform .2s ease;
+    }
+    .gift.shake { animation: shake .55s ease-in-out infinite; }
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg) scale(1.05); }
+      25% { transform: rotate(-9deg) scale(1.1); }
+      75% { transform: rotate(9deg) scale(1.1); }
+    }
+    .btn {
+      width: 100%; border: none; border-radius: 15px; padding: 14px 18px;
+      font-size: 1rem; font-weight: 800; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, #d62828, #9b111e);
+      box-shadow: 0 10px 26px rgba(214,40,40,.48);
+    }
+    .reveal {
+      display: none; margin-top: 14px; padding: 22px 16px; border-radius: 20px;
+      background: linear-gradient(150deg, rgba(255,217,125,.18), rgba(193,18,31,.22));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 34px rgba(255,217,125,.32);
+      animation: pop .45s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(.8) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .target {
+      font-size: 2.05rem; font-weight: 900; color: var(--gold);
+      text-shadow: 0 0 24px var(--gold-glow); margin: 10px 0;
+    }
+    .sound-btn {
+      position: fixed; bottom: 14px; right: 14px; z-index: 30;
+      background: rgba(14,28,20,.88); border: 1px solid rgba(255,217,125,.5);
+      color: var(--gold); border-radius: 999px; padding: 8px 13px; font-size: .82rem; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" id="lights"></div>
+  <div class="snow" id="snow"></div>
+  <div class="card">
+    <div class="pill">🎄 26th Dec 2026 • Budget ₹100</div>
+    <h1>KC Family christmas</h1>
+    <p class="sub" id="sub">Your personal Secret Santa gift awaits</p>
+    <div id="app"></div>
+  </div>
+  <button class="sound-btn" id="soundBtn">🔊 Sound: ON</button>
+
+  <script>
+    // Pre-shuffled draw (no backend needed)
+    const DRAW = {
+      "Jahnav": "Skumar",
+      "Nitara": "Reena",
+      "Jiji": "Nandu",
+      "Rinju": "Pradeepan",
+      "Dharmik": "Jahnav",
+      "Achu": "Jiji",
+      "Anamika": "Nitara",
+      "Jalaja": "Rinju",
+      "Yeshwik": "Dharmik",
+      "Meera": "Achu",
+      "Nandu": "Anamika",
+      "Skumar": "Jalaja",
+      "Reena": "Yeshwik",
+      "Jahnvick": "Meera",
+      "Pradeepan": "Sanoj",
+      "Sajina": "Skumar",
+      "Dheethya": "Reena",
+      "Shijina": "Nandu",
+      "Naithika": "Pradeepan",
+      "Shibina": "Jahnav",
+      "Sanoj": "Jiji",
+      "Harsha": "Nitara"
+    };
+
+    const lights = document.getElementById("lights");
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement("div");
+      b.className = "bulb";
+      lights.appendChild(b);
+    }
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 30; i++) {
+      const f = document.createElement("div");
+      f.className = "flake";
+      const sz = (Math.random() * 4 + 2).toFixed(1);
+      f.style.width = sz + "px"; f.style.height = sz + "px";
+      f.style.left = (Math.random() * 100) + "%";
+      f.style.animationDuration = (Math.random() * 5 + 5).toFixed(1) + "s";
+      f.style.animationDelay = (Math.random() * 5).toFixed(1) + "s";
+      snow.appendChild(f);
+    }
+
+    let soundOn = true;
+    const soundBtn = document.getElementById("soundBtn");
+    soundBtn.onclick = () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    };
+
+    function playFanfare() {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          const t = ctx.currentTime + i * 0.12;
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.2, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.6);
+        });
+      } catch (_) {}
+    }
+
+    function decodeToken(token) {
+      try {
+        const raw = atob(decodeURIComponent(token));
+        const parts = raw.split("|");
+        if (parts.length !== 2 || parts[0] !== "KFC") return null;
+        return DRAW[parts[1]] ? parts[1] : null;
+      } catch (_) { return null; }
+    }
+
+    const token = new URLSearchParams(location.search).get("t");
+    const giver = token ? decodeToken(token) : null;
+    const app = document.getElementById("app");
+    const sub = document.getElementById("sub");
+
+    if (!giver) {
+      sub.textContent = "Invalid or missing invite link.";
+      app.innerHTML = `<p style="opacity:.85;line-height:1.5;">Please open the personal Secret Santa link sent to you on WhatsApp.</p>`;
+    } else {
+      const storageKey = "kfc_revealed_" + giver;
+      const receiver = DRAW[giver];
+      sub.textContent = `Hi ${giver}, tap to unwrap your Secret Santa`;
+      app.innerHTML = `
+        <div class="gift" id="gift">🎁</div>
+        <button class="btn" id="openBtn">Unwrap Gift</button>
+        <div class="reveal" id="reveal">
+          <div style="font-size:.92rem;opacity:.9;">You are gifting:</div>
+          <div class="target">${receiver}</div>
+          <div style="font-size:.85rem;opacity:.85;">Keep it secret • ₹100 • 26th Dec 2026</div>
+        </div>
+      `;
+
+      const gift = document.getElementById("gift");
+      const btn = document.getElementById("openBtn");
+      const reveal = document.getElementById("reveal");
+
+      const runReveal = (instant = false) => {
+        btn.disabled = true;
+        if (instant) {
+          gift.style.display = "none";
+          btn.style.display = "none";
+          reveal.style.display = "block";
+          return;
+        }
+        gift.classList.add("shake");
+        btn.textContent = "Shaking the sleigh...";
+        setTimeout(() => {
+          localStorage.setItem(storageKey, "1");
+          playFanfare();
+          gift.style.display = "none";
+          btn.style.display = "none";
+          reveal.style.display = "block";
+        }, 1200);
+      };
+
+      if (localStorage.getItem(storageKey) === "1") {
+        runReveal(true);
+      } else {
+        gift.onclick = () => runReveal(false);
+        btn.onclick = () => runReveal(false);
+      }
+    }
+  </script>
+</body>
+</html>
